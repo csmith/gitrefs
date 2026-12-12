@@ -1,7 +1,7 @@
 package gitrefs
 
 import (
-	"fmt"
+	"errors"
 	"strings"
 
 	"github.com/hashicorp/go-version"
@@ -45,7 +45,7 @@ func latestTag(refs map[string]string, prefix string) (string, string, error) {
 	}
 
 	if bestTag == "" {
-		return "", "", fmt.Errorf("no tags found")
+		return "", "", errors.New("no tags found")
 	}
 
 	return bestTag, bestHash, nil
